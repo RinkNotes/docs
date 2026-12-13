@@ -71,14 +71,15 @@ const drawingCss = [main.slice(at), ...styles.slice(1).filter((s) => !/\.(access
 const PAGE_ONLY = /\b(hero|herophone|stage|stagecap|steps|sechead|access|acard)\b|^(html|body|:root|@font-face)/;
 const base = `/* The drawn Lineups screens from its tester guide, scoped under .rn-lshot.
    Made by docs-site/scripts/lineups-drawings.mjs from site/lineups/testers/index.html. Don't edit by hand.
-   The screens are always the app's dark look; only the frame around them follows the docs' light or dark. */
+   The screens are always the app's dark look; only the frame around them follows the docs' light or dark:
+   light ice and black ice, flat (round 3, 10 Dec 2026; video/docs/mockups/theme/round3/palette.json). */
 .rn-lshot{
-  --bg:#f6f8fa;--panel:#ffffff;--panel2:#eef1f4;--line:#d0d7de;--line2:#afb8c1;
-  --ink:#1f2328;--muted:#656d76;--faint:#8c959f;
-  --green:#1a7f37;--greenfill:#1a7f37;--on-green:#ffffff;
+  --bg:#f0f5f9;--panel:#ffffff;--panel2:#e8f0f6;--line:#d2dde8;--line2:#afb8c1;
+  --ink:#13202d;--muted:#4f5e6d;--faint:#5f6b78;
+  --green:#177232;--greenfill:#1a7f37;--on-green:#ffffff;
   --greensoft:rgba(45,164,78,.12);--greenline:rgba(45,164,78,.35);
-  --amber:#9a6700;--ambersoft:rgba(154,103,0,.10);--amberline:rgba(154,103,0,.32);
-  --blue:#0969da;--red:#cf222e;--bezel:#1f2328;--stage:#e4e8ec;
+  --amber:#865900;--ambersoft:rgba(154,103,0,.10);--amberline:rgba(154,103,0,.32);
+  --blue:#0969da;--red:#cf222e;--bezel:#1f2328;--stage:#e8f0f6;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   position:relative;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
@@ -86,8 +87,8 @@ const base = `/* The drawn Lineups screens from its tester guide, scoped under .
   background:var(--stage);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.3;text-align:left;
 }
 .dark .rn-lshot{
-  --bg:#0d1117;--panel:#161b22;--panel2:#11161d;--line:#21262d;--line2:#30363d;
-  --ink:#e6edf3;--muted:#8b949e;--faint:#6e7681;
+  --bg:#0c131c;--panel:#161b22;--panel2:#11161d;--line:#21262d;--line2:#30363d;
+  --ink:#e6edf3;--muted:#8b949e;--faint:#848d97;
   --green:#3fb950;--greenfill:#2ea043;--on-green:#0d1117;
   --greensoft:rgba(46,160,67,.12);--greenline:rgba(46,160,67,.32);
   --amber:#d29922;--ambersoft:rgba(210,153,34,.12);--amberline:rgba(210,153,34,.32);

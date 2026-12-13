@@ -10,6 +10,15 @@
 // The drawings are copied, not redrawn: the same markup, classes, words and screen-reader labels.
 // The icon sprites (<use href="#i-…">) are copied into each drawing, since a snippet can't see the
 // guide's sprite sheet. Files it writes say so at the top; don't edit them by hand.
+//
+// Additive D5/D6 drawings (never writes the frozen snippets or drawings.css):
+//   deno run --allow-read --allow-write drawings.mjs --additive <guide.html> <RINKLINK.md> [--check]
+
+if (Deno.args[0] === "--additive") {
+  const { generateAdditiveDrawings } = await import("./additive-drawings.mjs");
+  await generateAdditiveDrawings(Deno.args.slice(1));
+  Deno.exit(0);
+}
 
 const [guidePath, ...sections] = Deno.args;
 if (!guidePath || !sections.length) {
@@ -59,12 +68,13 @@ const drawingCss = [main.slice(at), ...styles.slice(1)].join("\n");
 const PAGE_ONLY = /\b(hero|herowin|herophone|stage)\b|^(html|body|:root)/;
 const base = `/* The drawn app screens from the tester guides, scoped under .rn-shot.
    Made by docs-site/scripts/drawings.mjs from RN Video's tester guide (build 0.1 (${build})). Don't edit by hand.
-   The screens are always the app's dark look; only the frame around them follows the docs' light or dark. */
+   The screens are always the app's dark look; only the frame around them follows the docs' light or dark:
+   light ice and black ice, flat (round 3, 10 Dec 2026; video/docs/mockups/theme/round3/palette.json). */
 @font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("/fonts/JetBrainsMono-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
 .rn-shot{
-  --bg:#f6f8fa;--panel:#ffffff;--panel2:#eef1f4;--line:#d0d7de;--line2:#afb8c1;
-  --ink:#1f2328;--muted:#59636e;--faint:#6e7781;--green:#1a7f37;--bezel:#1f2328;--stage:#e4e8ec;
+  --bg:#f0f5f9;--panel:#ffffff;--panel2:#e8f0f6;--line:#d2dde8;--line2:#afb8c1;
+  --ink:#13202d;--muted:#4f5e6d;--faint:#5f6b78;--green:#177232;--bezel:#1f2328;--stage:#e8f0f6;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   position:relative;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
@@ -72,8 +82,8 @@ const base = `/* The drawn app screens from the tester guides, scoped under .rn-
   background:var(--stage);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.3;text-align:left;
 }
 .dark .rn-shot{
-  --bg:#0d1117;--panel:#161b22;--panel2:#11161d;--line:#21262d;--line2:#30363d;
-  --ink:#e6edf3;--muted:#8b949e;--faint:#6e7681;--green:#3fb950;--bezel:#2d333b;--stage:#0a0e13;
+  --bg:#0c131c;--panel:#161b22;--panel2:#11161d;--line:#21262d;--line2:#30363d;
+  --ink:#e6edf3;--muted:#8b949e;--faint:#848d97;--green:#3fb950;--bezel:#2d333b;--stage:#0a0e13;
 }
 .rn-shot *,.rn-shot *::before,.rn-shot *::after{box-sizing:border-box}
 .rn-shot p{margin:0}

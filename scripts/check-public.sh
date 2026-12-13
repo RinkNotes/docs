@@ -1,11 +1,12 @@
 #!/bin/bash
 # check-public.sh: run before every push of docs-site/ to the public RinkNotes/docs repo.
 #
-#   docs-site/scripts/check-public.sh            (from anywhere in the Lineups repo)
+#   docs-site/scripts/check-public.sh                  (from anywhere in the Lineups repo)
+#   docs-site/scripts/check-public.sh --commit <hash>  the one commit a push will send, made on top of docs/main
 #
 # It builds exactly what `git subtree push --prefix docs-site docs main` would send (git subtree split),
-# and fails on any of these, in any file of any commit it would send, and in those commits' messages
-# and author and committer lines:
+# or, with --commit, takes the commit given, and fails on any of these, in any file of any commit it would
+# send, and in those commits' messages and author and committer lines:
 #   OUTSIDE   a symlink or submodule (something that points outside docs-site/), or a split tree that
 #             isn't HEAD:docs-site
 #   VIDEO     a video file (by name or by its first bytes), or a path into the footage folder
@@ -14,18 +15,38 @@
 #             address in a Co-Authored-By trailer, in commit messages only)
 #   TESTFLIGHT a link to TestFlight's join pages (they live only in the tester guides on rinknotes.app)
 #   REAL      a name on the private list of real names: RINKNOTES_REAL_NAMES, by default
-#             debug/real-names.txt in the Lineups checkout (never in docs-site/). With no list, it fails.
+#             debug/real-names.txt in the Lineups checkout (never in docs-site/). With no list, REAL isn't
+#             checked and it says so (the user, 2026-12-09: the list can't be found; as check.mjs does);
+#             every other check still runs.
 #
 # It sends nothing, and makes no branch or ref. Exit 0 means clean.
+#
+# It checks the folder above scripts/, wherever that is: docs-site/ at the top of the Lineups repo today,
+# lineups/docs-site/ in the monorepo. There subtree split can't make the push (the folder's history
+# starts at the move, with no parent on docs/main), so a push is one commit, made with git commit-tree
+# on top of docs/main and checked with --commit (videoStream docs/system/MONOREPO.md §4.1, F5).
 
 set -uo pipefail
 export LC_ALL=C
 
-PREFIX=docs-site
-top=$(git rev-parse --show-toplevel) || exit 2
+# The folder checked, from the top of the repo: docs-site today, lineups/docs-site in the monorepo. The
+# names list is beside it in either layout (debug/ or lineups/debug/ in the main checkout).
+here=$(cd "$(dirname "$0")/.." && pwd -P) || exit 2
+PREFIX=$(git -C "$here" rev-parse --show-prefix) || exit 2
+PREFIX=${PREFIX%/}
+top=$(git -C "$here" rev-parse --show-toplevel) || exit 2
 cd "$top" || exit 2
 common=$(git rev-parse --path-format=absolute --git-common-dir)
-names=${RINKNOTES_REAL_NAMES:-"$common/../debug/real-names.txt"}
+names=${RINKNOTES_REAL_NAMES:-"$common/../${PREFIX%docs-site}debug/real-names.txt"}
+
+push=
+case "${1:-}" in
+  "") ;;
+  --commit)
+    [[ $# -eq 2 ]] || { echo "usage: check-public.sh [--commit <hash>]"; exit 2; }
+    push=$(git rev-parse -q --verify "$2^{commit}") || { echo "check-public: no commit $2"; exit 2; } ;;
+  *) echo "usage: check-public.sh [--commit <hash>]"; exit 2 ;;
+esac
 
 # Problems go to a file, so a check run inside a pipeline (a subshell) still counts.
 found=$(mktemp -t check-public-found) || exit 2
@@ -34,17 +55,28 @@ trap 'rm -f "$found" "$seen"' EXIT
 fail() { echo "[$1] $2" | tee -a "$found"; }
 
 if [[ ! -s "$names" ]]; then
-  echo "[REAL] no private list of real names at $names (one name per line; it stays outside docs-site/)"
-  exit 1
+  echo "warn: no private list of real names at $names; REAL isn't checked (one name per line, outside docs-site/)"
+  names=/dev/null
 fi
 
 if [[ -n "$(git status --porcelain -- "$PREFIX")" ]]; then
-  echo "note: docs-site/ has uncommitted changes. They aren't pushed, and weren't checked."
+  echo "note: $PREFIX/ has uncommitted changes. They aren't pushed, and weren't checked."
 fi
 
-split=$(git subtree split --prefix "$PREFIX" HEAD 2>/dev/null) || { echo "[OUTSIDE] git subtree split failed"; exit 1; }
+if [[ -n "$push" ]]; then
+  split=$push
+elif [[ "$PREFIX" != docs-site ]]; then
+  echo "check-public: $PREFIX/ isn't at the top of the repo, so git subtree split can't make the push. Make the"
+  echo "one commit a push sends, on top of docs/main and authored as rinknotes@wispera.ai, then check it:"
+  echo "  git fetch docs main"
+  echo "  c=\$(git commit-tree \"\$(git rev-parse HEAD:$PREFIX)\" -p FETCH_HEAD -m '<the docs change, in a line>')"
+  echo "  $PREFIX/scripts/check-public.sh --commit \"\$c\""
+  exit 2
+else
+  split=$(git subtree split --prefix "$PREFIX" HEAD 2>/dev/null) || { echo "[OUTSIDE] git subtree split failed"; exit 1; }
+fi
 if [[ "$(git rev-parse "$split^{tree}")" != "$(git rev-parse "HEAD:$PREFIX")" ]]; then
-  fail OUTSIDE "the split's tree isn't HEAD:$PREFIX"
+  fail OUTSIDE "the tree to push isn't HEAD:$PREFIX"
 fi
 
 # Patterns. Each is written so that it doesn't match its own text here.

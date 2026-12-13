@@ -4,17 +4,17 @@
   "name": "RinkNotes",
   "description": "How to use Video by RinkNotes and Lineups: record and stream hockey games, make highlights and goalie reels, and set your lines with voice notes.",
   "colors": {
-    "primary": "#1a7f37",
-    "light": "#3fb950",
-    "dark": "#1a7f37"
+    "primary": "#146b9d",
+    "light": "#60c3ed",
+    "dark": "#146b9d"
   },
   "appearance": {
     "default": "dark"
   },
   "background": {
     "color": {
-      "light": "#ffffff",
-      "dark": "#0d1117"
+      "light": "#f0f5f9",
+      "dark": "#0c131c"
     }
   },
   "fonts": {

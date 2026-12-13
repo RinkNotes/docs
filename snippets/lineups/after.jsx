@@ -17,7 +17,7 @@ export const After_1 = () => (
         {" "}
         <div className="body" style={{ gap: ".9em" }}>{" "}
           <div className="gh">
-            <svg style={{ width: "1.8em", height: "1.8em", color: "var(--a-gb)" }} viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="28" width="80" height="44" rx="15" fill="none" stroke="currentColor" strokeWidth="5.5" /><circle cx="32" cy="42" r="4.3" fill="currentColor" /><circle cx="50" cy="42" r="4.3" fill="currentColor" /><circle cx="68" cy="42" r="4.3" fill="currentColor" /><circle cx="41" cy="58" r="4.3" fill="currentColor" /><circle cx="59" cy="58" r="4.3" fill="currentColor" /></svg>
+            <svg style={{ width: "1.8em", height: "1.8em", color: "var(--a-fill)" }} viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="28" width="80" height="44" rx="15" fill="none" stroke="currentColor" strokeWidth="5.5" /><circle cx="32" cy="42" r="4.3" fill="currentColor" /><circle cx="50" cy="42" r="4.3" fill="currentColor" /><circle cx="68" cy="42" r="4.3" fill="currentColor" /><circle cx="41" cy="58" r="4.3" fill="currentColor" /><circle cx="59" cy="58" r="4.3" fill="currentColor" /></svg>
             <span className="k" style={{ letterSpacing: ".2em" }}>Lineups</span>
             <svg className="ic mu" style={{ marginLeft: "auto" }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></svg>
           </div>
@@ -57,7 +57,7 @@ export const After_1 = () => (
             <small>No roster yet</small>
           </div>
           {" "}
-          <div className="lk" style={{ textAlign: "left", color: "var(--a-gb)" }}>+ Add a team</div>
+          <div className="lk" style={{ textAlign: "left", color: "var(--a-acc)" }}>+ Add a team</div>
           {" "}</div>
         {" "}
         <div className="foot">
@@ -137,7 +137,7 @@ export const After_2 = () => (
           {" "}</div>
         {" "}
         <div style={{ flex: "none", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderTop: "1px solid var(--a-border)", padding: ".8em 0 2.4em", textAlign: "center", fontWeight: "600", fontSize: ".9em" }}>
-          <span className="gr">Games</span>
+          <span className="ac">Games</span>
           <span className="mu">Roster</span>
           <span className="mu">Notes</span>
         </div>

@@ -1,0 +1,115 @@
+/* Paint-only improvements for the existing documentation drawings.
+   Mintlify includes CSS files in this content directory automatically.
+   Keep drawings.css, lineups-drawings.css and generated JSX as frozen snapshots;
+   never regenerate their older screen content from the current tester guide.
+   Repeated wrapper specificity makes this layer independent of CSS load order.
+   No dimensions, positioning, spacing, font metrics, content or animation changes.
+   Source baseline: Video guide build 0.1 (16); Mintlify Video snapshot build 0.1 (9).
+*/
+.rn-shot.rn-shot [role="img"].ph{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 5px #151c25,0 0 0 6px var(--bezel),0 0 0 7px var(--line2),0 20px 44px -22px rgba(0,0,0,.55)}
+.rn-shot.rn-shot [role="img"].pad{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 8px #151c25,0 0 0 9px var(--bezel),0 0 0 10px var(--line2),0 20px 44px -22px rgba(0,0,0,.55)}
+.rn-shot.rn-shot [role="img"].mac{box-shadow:0 0 0 1px var(--line2),0 20px 44px -22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.rn-shot.rn-shot [role="img"].frag,
+.rn-shot.rn-shot [role="img"].tf{background-image:linear-gradient(135deg,rgba(255,255,255,.035),transparent 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.065),0 8px 18px -14px rgba(0,0,0,.5)}
+.rn-shot.rn-shot [role="img"] .isl{background-image:linear-gradient(180deg,#030507,#000);box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
+.rn-shot.rn-shot [role="img"] .tb{background-image:linear-gradient(180deg,rgba(255,255,255,.045),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.rn-shot.rn-shot [role="img"] .tl i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.25)}
+.rn-shot.rn-shot [role="img"] .cam{background-image:radial-gradient(ellipse at 48% 40%,rgba(255,255,255,.7),rgba(235,244,249,.1) 74%),repeating-linear-gradient(104deg,transparent 0 5.8%,rgba(93,122,145,.045) 5.9% 6%,transparent 6.1% 12%),linear-gradient(180deg,#17222d 0%,#2b3b49 17.8%,#93a6b3 18%,#f6f9fb 18.35%,#c2d0da 19%,#eaf1f5 19%,#dce8ee 100%);background-size:100% 81%,100% 81%,100% 100%;background-position:bottom,bottom,center;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(25,47,65,.16)}
+.rn-shot.rn-shot [role="img"] .cam::before{background:repeating-linear-gradient(180deg,#c23e4b 0 1.8em,#f6e6e9 1.8em 2em);opacity:.82}
+.rn-shot.rn-shot [role="img"] .cam::after{background:linear-gradient(90deg,transparent 30%,#3268b6 30% 31.2%,transparent 31.2% 68.8%,#3268b6 68.8% 70%,transparent 70%);opacity:.68}
+.rn-shot.rn-shot [role="img"] .cam .circ{background:radial-gradient(circle,#3268b6 0 4%,transparent 4.8%);border-color:#3268b6;box-shadow:inset 0 0 0 .045em rgba(255,255,255,.55);opacity:.68}
+.rn-shot.rn-shot [role="img"] .cam .dots i{box-shadow:inset 0 .06em 0 rgba(255,255,255,.22),0 .1em .15em rgba(21,39,54,.22)}
+.rn-shot.rn-shot [role="img"] .tap::after{border-color:#f3bc45;box-shadow:0 0 0 .25em rgba(240,183,47,.16),inset 0 0 0 .055em rgba(25,18,4,.35)}
+.rn-shot.rn-shot [role="img"] .b,
+.rn-shot.rn-shot [role="img"] .tfbtn,
+.rn-shot.rn-shot [role="img"] .seg i.on{background-image:linear-gradient(180deg,rgba(255,255,255,.045),transparent 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.rn-shot.rn-shot [role="img"] .seg i.on{box-shadow:inset 0 0 0 1px var(--a-border2),inset 0 1px 0 rgba(255,255,255,.07)}
+.rn-shot.rn-shot [role="img"] .fbox,
+.rn-shot.rn-shot [role="img"] .inbar{box-shadow:inset 0 1px 3px rgba(0,0,0,.16)}
+.rn-shot.rn-shot [role="img"] .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 -.45em 1.2em rgba(0,0,0,.16)}
+.rn-shot.rn-shot [role="img"] .sw,
+.rn-shot.rn-shot [role="img"] .tgl{box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.rn-shot.rn-shot [role="img"] .sw::after,
+.rn-shot.rn-shot [role="img"] .tgl::after{background-image:linear-gradient(180deg,#fff,#e4e9ee);box-shadow:0 1px 2px rgba(0,0,0,.28),inset 0 1px 0 #fff}
+.rn-shot.rn-shot [role="img"] .lane,
+.rn-shot.rn-shot [role="img"] .fstrip{box-shadow:inset 0 1px 3px rgba(0,0,0,.24);background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.rn-shot.rn-shot [role="img"] .lane i:not(.q):not(.out),
+.rn-shot.rn-shot [role="img"] .fstrip i{background-image:linear-gradient(180deg,rgba(255,255,255,.16),transparent 65%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.3)}
+.rn-shot.rn-shot [role="img"] .fstrip .now{box-shadow:0 0 0 1px rgba(13,17,23,.36)}
+.rn-shot.rn-shot [role="img"] .box{box-shadow:0 0 0 .055em rgba(13,17,23,.5)}
+.rn-shot.rn-shot [role="img"] .drawn{box-shadow:0 0 0 .14em rgba(0,0,0,.42),inset 0 0 0 .055em rgba(255,255,255,.2)}
+.rn-shot.rn-shot [role="img"] .darrow{filter:drop-shadow(0 1px 0 rgba(13,17,23,.55))}
+.rn-shot.rn-shot [role="img"] .fing{border-color:#f3bc45;box-shadow:0 0 0 .25em rgba(240,183,47,.16),inset 0 0 0 .055em rgba(25,18,4,.35)}
+.rn-shot.rn-shot [role="img"] .trail{background-image:linear-gradient(180deg,rgba(255,255,255,.28),transparent);box-shadow:0 1px 0 rgba(25,18,4,.3)}
+.rn-shot.rn-shot [role="img"] .mring,
+.rn-shot.rn-shot [role="img"] .endr{box-shadow:inset 0 0 0 .06em rgba(255,255,255,.12),0 1px 3px rgba(0,0,0,.24)}
+.rn-shot.rn-shot [role="img"] .cdown{box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.rn-shot.rn-shot [role="img"] .cdown i{background-image:linear-gradient(180deg,rgba(255,255,255,.2),transparent)}
+.rn-shot.rn-shot [role="img"].keys kbd{background-image:linear-gradient(180deg,rgba(255,255,255,.05),transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.12)}
+.rn-shot.rn-shot [role="img"].hw svg{filter:drop-shadow(0 1px 0 rgba(128,148,165,.18));stroke-linecap:round;stroke-linejoin:round}
+.rn-shot.rn-shot [role="img"].safari{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 8px 18px -14px rgba(0,0,0,.35)}
+.rn-shot.rn-shot [role="img"].safari .url{background-image:linear-gradient(180deg,rgba(255,255,255,.45),transparent)}
+.rn-shot.rn-shot [role="img"].notif{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px -14px rgba(0,0,0,.5)}
+.rn-shot.rn-shot [role="img"].alert,
+.rn-shot.rn-shot [role="img"] .alert{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 1em 2em rgba(0,0,0,.5)}
+.rn-shot.rn-shot [role="img"] svg{shape-rendering:geometricPrecision}
+
+.rn-lshot.rn-lshot .phone[role="img"]{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 6px #151c25,0 0 0 7px var(--bezel),0 0 0 8px var(--line2),0 24px 50px -20px rgba(0,0,0,.55)}
+.rn-lshot.rn-lshot .phone .isl{background-image:linear-gradient(180deg,#030507,#000);box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
+.rn-lshot.rn-lshot .appfrag{background-image:linear-gradient(135deg,rgba(255,255,255,.035),transparent 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.065),0 8px 18px -14px rgba(0,0,0,.5)}
+.rn-lshot.rn-lshot .phone .c:not(.e),
+.rn-lshot.rn-lshot .appfrag .c:not(.e),
+.rn-lshot.rn-lshot .phone .tile{background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.rn-lshot.rn-lshot .phone .c.arm,
+.rn-lshot.rn-lshot .appfrag .c.arm{box-shadow:0 0 0 .15em rgba(96,195,237,.25),inset 0 1px 0 rgba(176,226,247,.14)}
+.rn-lshot.rn-lshot .phone .c.tgt,
+.rn-lshot.rn-lshot .appfrag .c.tgt{box-shadow:inset 0 0 0 1px rgba(96,195,237,.2)}
+.rn-lshot.rn-lshot .phone .tile.tap{box-shadow:0 0 0 .18em rgba(96,195,237,.25),inset 0 1px 0 rgba(176,226,247,.14)}
+.rn-lshot.rn-lshot .phone .chip,
+.rn-lshot.rn-lshot .appfrag .chip,
+.rn-lshot.rn-lshot .phone .pr{background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 65%)}
+.rn-lshot.rn-lshot .phone .in,
+.rn-lshot.rn-lshot .phone .ta{box-shadow:inset 0 1px 3px rgba(0,0,0,.16)}
+.rn-lshot.rn-lshot .phone .in.f{box-shadow:0 0 0 .25em rgba(96,195,237,.18),inset 0 1px 2px rgba(0,0,0,.16)}
+.rn-lshot.rn-lshot .phone .pb{background-image:linear-gradient(180deg,rgba(255,255,255,.07),transparent 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.rn-lshot.rn-lshot .phone .tray,
+.rn-lshot.rn-lshot .phone .sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 -.45em 1.2em rgba(0,0,0,.16)}
+.rn-lshot.rn-lshot .phone .pin{box-shadow:0 0 0 3px var(--stage),inset 0 1px 0 rgba(255,255,255,.24),0 2px 3px rgba(0,0,0,.24)}
+.rn-lshot.rn-lshot .appfrag .ghost{background-image:linear-gradient(180deg,rgba(255,255,255,.7),transparent 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.5)}
+.rn-lshot.rn-lshot .phone .thumbs i{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(0,0,0,.18)}
+.rn-lshot.rn-lshot .phone .np,
+.rn-lshot.rn-lshot .phone .tipsheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.rn-lshot.rn-lshot .phone .ap-stop span{box-shadow:0 0 0 .4em var(--a-gsoft),inset 0 1px 0 rgba(255,255,255,.18)}
+.rn-lshot.rn-lshot .phone .sw i.sel{box-shadow:0 0 0 .2em var(--a-card2),0 0 0 .38em var(--a-text),inset 0 1px 0 rgba(255,255,255,.35)}
+.rn-lshot.rn-lshot .phone svg,
+.rn-lshot.rn-lshot .appfrag svg{shape-rendering:geometricPrecision}
+.rn-lshot.rn-lshot .rot{background-image:linear-gradient(135deg,rgba(128,148,165,.06),transparent 55%);box-shadow:inset 0 1px 0 rgba(128,148,165,.08)}
+.rn-lshot.rn-lshot .rot svg{shape-rendering:geometricPrecision;stroke-linecap:round;stroke-linejoin:round}
+.rn-lshot.rn-lshot [role="img"].illus{background-image:linear-gradient(135deg,rgba(128,148,165,.07),transparent 60%)}
+.rn-lshot.rn-lshot [role="img"].illus .tfbox,
+.rn-lshot.rn-lshot [role="img"].illus .safari,
+.rn-lshot.rn-lshot [role="img"].illus .astore{box-shadow:inset 0 1px 0 rgba(128,148,165,.1),0 8px 18px -14px rgba(0,0,0,.4)}
+.rn-lshot.rn-lshot [role="img"].illus .toggle{box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.rn-lshot.rn-lshot [role="img"].illus .toggle::after{background-image:linear-gradient(180deg,#fff,#e4e9ee);box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.rn-lshot.rn-lshot [role="img"].illus svg{shape-rendering:geometricPrecision}
+/* 2.0's ice theme for the frozen RN Video snapshot (build 0.1 (9) JSX and drawings.css stay unregenerated, D693):
+   paint only, mirroring the tester guide's re-themed drawing rules (V-D910, L-D731; the owner, 12 Dec 2026: "Fix drawings first").
+   Black ice ground; crease blue for actions, selection, links and switches; green stays only for good (saved, connected,
+   a goal for, Good play). Tappable green text in the old markup (.gr without .tap) is not reachable here and stays green. */
+.rn-shot.rn-shot .ph,.rn-shot.rn-shot .pad,.rn-shot.rn-shot .mac,.rn-shot.rn-shot .frag,.rn-shot.rn-shot .tf{--a-bg:#0c131c;--a-acc:#60c3ed;--a-fill:#41b6e6;--a-on:#13202d;--a-csoft:#102e3c}
+.rn-shot.rn-shot .nav .l,.rn-shot.rn-shot .gr.tap,.rn-shot.rn-shot .ac,.rn-shot.rn-shot .mode.on b,.rn-shot.rn-shot .num.add b,.rn-shot.rn-shot .tabbar .on,.rn-shot.rn-shot .gear{color:var(--a-acc)}
+.rn-shot.rn-shot .b.p,.rn-shot.rn-shot .ctrl.b.p{background:var(--a-fill);border-color:var(--a-acc);color:var(--a-on)}
+.rn-shot.rn-shot .b.g{border-color:var(--a-acc)}
+.rn-shot.rn-shot .chip.on{border-color:var(--a-acc);background:var(--a-csoft);color:var(--a-acc)}
+.rn-shot.rn-shot .sw{background:var(--a-acc)}
+.rn-shot.rn-shot .sw.off{background:var(--a-border2)}
+.rn-shot.rn-shot .mom.on{background:var(--a-csoft);box-shadow:inset .2em 0 0 var(--a-acc)}
+.rn-shot.rn-shot .bubble.me{background:var(--a-fill);color:var(--a-on)}
+.rn-shot.rn-shot .side .it.on{background:var(--a-csoft);box-shadow:inset 0 0 0 1px var(--a-acc)}
+.rn-shot.rn-shot .mode.on{border-color:var(--a-acc);background:var(--a-csoft)}
+.rn-shot.rn-shot .fstrip .now{background:var(--a-text)}
+.rn-shot.rn-shot .tf .appic svg{color:#41b6e6!important}
+/* Allow the existing Mintlify footer label to wrap on narrow screens. */
+footer.advanced-footer p{white-space:normal}
+/* Keep footer links in Mintlify's existing readable theme color. */
+footer.advanced-footer a{color:inherit}

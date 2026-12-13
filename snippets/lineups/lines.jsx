@@ -81,7 +81,7 @@ export const Lines_5 = () => (
     <div className="appfrag">
       <div className="c tgt">
         <small>L2 · RW</small>
-        <b style={{ color: "#3fb950" }}>+</b>
+        <b style={{ color: "var(--a-acc)" }}>+</b>
       </div>
       <div className="c" style={{ borderColor: "#d29922" }}>
         <small>L3 · RW{" "}

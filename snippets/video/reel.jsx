@@ -426,18 +426,31 @@ export const S7_14 = () => (
 );
 
 // s7-15: Keep or skip each one
+// This export alone is copied from build 0.1 (16), #s7-18, with convert.mjs; its legacy name keeps both page imports stable.
 export const S7_15 = () => (
   <div className="rn-shot not-prose">
     {" "}
-    <div className="frag" role="img" aria-label="A suggested moment with Why, Keep as a save, Skip and Look closer">{" "}
+    <div className="frag" role="img" aria-label="A suggested moment: Why, then Keep it as with Save, Goal for, Goal against, Other and the other kinds, and Player moment. Then Skip and Look closer">{" "}
       <b>Suggested moment</b>
       <span className="mn sm mu">P2 · 1:44</span>
       {" "}
       <span className="sm mu">Why: goalie down, players at the net, crowd</span>
       {" "}
+      <span className="k">Keep it as</span>
+      {" "}
+      <div className="chips">
+        <span className="chip on tap">Save</span>
+        <span className="chip">Goal for</span>
+        <span className="chip">Goal against</span>
+        <span className="chip">Other</span>
+        <span className="chip">Turnover</span>
+        <span className="chip">Hit</span>
+        <span className="chip">Player moment</span>
+      </div>
+      {" "}
       <div style={{ display: "flex", gap: ".35em" }}>
-        <span className="b sm p tap" style={{ flex: "1" }}>Keep as a save</span>
-        <span className="b sm g">Skip</span>
+        <span className="b sm g" style={{ flex: "1" }}>Skip</span>
+        <span className="b sm g" style={{ flex: "1" }}>Look closer</span>
       </div>
       {" "}</div>
     {" "}

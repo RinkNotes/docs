@@ -286,10 +286,17 @@ async function snippet(path) {
   return snippetCache.get(path);
 }
 const DRAWN_OK = new Set([...SYSTEM, ...THIRD]); // a ring may sit on iOS's own buttons too
-// Ringed words the source builds from parts (value: the text that must be in RN Video's source).
+// Ringed words the source builds from parts (value: one source fragment, or all fragments in an array).
 const DRAWN_NEEDLE = {
   "Delete 15 clips": "Delete \\(", "Next drill: Shuffle": "Next drill: \\(",
-  "P2 starts here (2)": "starts here (\\(", "Keep as a save (K)": "\"Keep as a save\", \"K\"",
+  "P2 starts here (2)": "starts here (\\(",
+  // SuggestionPanel uses ReelKind.title + MomentStyle.letter through keyed(), not a literal "Save (S)".
+  // Check the title, key, formatter and suggestion control together; this doesn't exempt other shortcut labels.
+  "Save (S)": [
+    'case .save: "Save"', 'case .save: "S"',
+    'on ? "\\(title) (\\(key))" : title',
+    'keyed(k.title, MomentStyle.letter(k), keys)', 'Text("Keep it as")',
+  ],
 };
 const tapChecked = new Set();
 for (const { rel, src } of pages) {
@@ -318,7 +325,8 @@ for (const { rel, src } of pages) {
       const word = t[1].replace(/[✓☑›‹]/g, "").replace(/^\+\s*/, "").trim();
       if (!word || DRAWN_OK.has(word) || /^[−+✎⋯<>#\d\s.:%·–-]+$/.test(word)) continue;
       const needle = (isLineups ? LINEUPS[word] : VIDEO[word]) ?? DRAWN_NEEDLE[word] ?? word;
-      if (!appText.includes(needle)) say("DRAW", rel, `${n} rings "${word}", which isn't in ${isLineups ? "Lineups" : "RN Video"}'s source`);
+      const needles = Array.isArray(needle) ? needle : [needle];
+      if (!needles.every((part) => appText.includes(part))) say("DRAW", rel, `${n} rings "${word}", which isn't in ${isLineups ? "Lineups" : "RN Video"}'s source`);
     }
   }
 }

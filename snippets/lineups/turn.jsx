@@ -76,7 +76,7 @@ export const Turn_1 = () => (
               </div>
               <div className="c tgt">
                 <small>RW</small>
-                <b style={{ color: "var(--a-gb)" }}>Tap here</b>
+                <b style={{ color: "var(--a-acc)" }}>Tap here</b>
               </div>
             </div>
             {" "}
