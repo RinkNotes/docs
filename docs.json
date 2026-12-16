@@ -158,7 +158,9 @@
             "pages": [
               "lineups/set-your-lines",
               "lineups/associate-players",
-              "lineups/send-your-team"
+              "lineups/send-your-team",
+              "lineups/pair-with-a-coach",
+              "lineups/send-to-rn-video"
             ]
           },
           {
